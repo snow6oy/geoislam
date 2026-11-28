@@ -1,0 +1,24 @@
+@startuml
+
+title: geoislam
+
+component t.hacker as th
+component share.hacker as sh
+component eb200 as e2
+component eb200.main as e2m
+note top of e2
+ custom logic for
+ one geometric design
+end note
+component eb200.testdb as e2t
+component share.svgmodel as sm
+component "share.*" as all
+
+e2 <= sh: inherit
+th -- e2t
+th -> e2
+e2m -> e2
+e2m -- sm
+e2 -- all
+ 
+@enduml

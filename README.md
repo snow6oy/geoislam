@@ -13,6 +13,10 @@ Instead of extending recurrink, geoislam is a clean break. New code to plot isla
 Once imported into Inkscape
 1. add color and tesselate 
 
+## Software design
+
+![](images/diagram.svg)
+
 ## Inkscape tricks
 
 ### Group and colorise
@@ -43,7 +47,23 @@ Neither sesenta or this project have successful shapely installs.
 Instead, start the `code/recurrink virtual env` and `cd ../geoislam`
 
 ## TODO
-1. custom script based on eight 
+to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
+
+If a line touches touches South or West border then it should be aligned with North or East border using shapely.tranform. 
+
+```
+            /\
+  +-\/-+  +-\/-+
+  |    |  |    |
+  | /\ |  |    |
+  +-  -+  +----+
+
+  before  after
+```
+
+refactor LineHacker.compute and Eb200.addLines so that compute is split across
+1. Eb200.lengthen()
+2. Eb200.shorten()
 
 ## HOWTO
 

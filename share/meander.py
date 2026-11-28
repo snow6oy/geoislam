@@ -101,7 +101,7 @@ class Line:
     #print(f'{len(grid)=}')
     return grid
 
-  def guidelinesXy(self, lring):
+  def guidelinesXy(self, lring, facing=None):
     ''' generate two parallel lines
     '''
     x, y, X, Y = lring.bounds
@@ -109,7 +109,7 @@ class Line:
     xln = LineString(((x, y), (X, y)))
     yln = LineString(((x, y), (x, Y)))
 
-    if xln.length >= yln.length:
+    if facing == 'N' or facing is None and xln.length >= yln.length:
       facing = 'N'
       line_1 = xln
       line_2 = LineString(((x, Y), (X, Y)))
