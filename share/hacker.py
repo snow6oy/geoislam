@@ -103,7 +103,7 @@ class LineHacker:
     ln2 = LineString((p3, p4))
     return ln1, ln2, p1, p2, p3, p4
 
-  def explode(self, A, inner):
+  def explode(self, K, inner):
     ''' expand a star point (A-H)
         map to inner outer and compass points
     '''
@@ -113,8 +113,8 @@ class LineHacker:
       | dict.fromkeys(['BA', 'DB', 'FD', 'FH'], 'nese')
       | dict.fromkeys(['GE', 'DF', 'HG', 'HF'], 'swse')
     ) 
-    a  = A.lower()
-    i  = inner.index(a)
+    k  = K.lower()
+    i  = inner.index(k)
     aa = list()
     AA = list()
     stop = len(inner)
@@ -123,14 +123,15 @@ class LineHacker:
       inner_i = i + j if i < max_i else i - max_i
       aa.append(inner[inner_i])
       AA.append(inner[inner_i].upper())
-  
-    c1 = AA[6] + A
+    ''' lookup table - see t.hacker.Test.test_c
+    '''
+    c1 = AA[6] + K
     c1 = compass[c1]
-    c2 = A + AA[6]
+    c2 = K + AA[6]
     c2 = compass[c2]
     return aa, AA, c1, c2
 
-  def compute(self):
+  def _compute(self):
     ''' build configuration to construct lines
     '''
     conf  = dict()

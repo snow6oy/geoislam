@@ -47,6 +47,8 @@ Neither sesenta or this project have successful shapely installs.
 Instead, start the `code/recurrink virtual env` and `cd ../geoislam`
 
 ## TODO
+
+### Merge shapes that wrap around 
 to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
 
 If a line touches touches South or West border then it should be aligned with North or East border using shapely.tranform. 

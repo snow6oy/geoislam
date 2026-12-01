@@ -1,11 +1,12 @@
 import unittest
 import pprint
 from shapely.geometry import LinearRing, LineString, MultiLineString
-from share import SvgModel, Line, CompassPoints
+from share import SvgModel, Line, CompassPoints, LineHacker2
 from eight import EightStar
 
 class Test(unittest.TestCase):
 
+  VERBOSE = False
   pp = pprint.PrettyPrinter(indent=2)
 
   def setUp(self):
@@ -149,6 +150,21 @@ class Test(unittest.TestCase):
     coords = cp.points(10, 0, x=10, y=0)
     north  = coords[2]
     self.assertEqual((15, 0), north)
+
+  def test_k(self):
+    ''' visual test of explode 
+    '''
+    lhk = LineHacker2('zz')
+    inner = list('abdfhgec')
+    for k in inner:
+      K = k.upper()
+      if self.VERBOSE: print(K, end=' ', flush=True)
+      a, A, c1, c2 = lhk.explode(K, inner)
+      ''' lookup table - very handy. can pipe to /tmp/
+      '''
+      if self.VERBOSE: 
+        [print(f'{z}:{y}', end=(' '), flush=True) for y, z in enumerate(a)]
+        print() 
 
 '''
 the

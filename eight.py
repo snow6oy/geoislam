@@ -148,6 +148,33 @@ class EightStar(Line): # inherit from Meander
     points[5], points[6] = points[6], points[5]
     return points
 
+  def explode(self, K, inner):
+    ''' take a star point (A-H) and map to the other star points
+    '''
+    compass = (
+      dict.fromkeys(['CA', 'CE', 'EG', 'GH'], 'nwsw')
+      | dict.fromkeys(['AC', 'AB', 'EC', 'BD'], 'nwne')
+      | dict.fromkeys(['BA', 'DB', 'FD', 'FH'], 'nese')
+      | dict.fromkeys(['GE', 'DF', 'HG', 'HF'], 'swse')
+    ) 
+    k  = K.lower()
+    i  = inner.index(k)
+    aa = list()
+    AA = list()
+    stop = len(inner)
+    for j in range(1, stop):
+      max_i   = stop - j
+      inner_i = i + j if i < max_i else i - max_i
+      aa.append(inner[inner_i])
+      AA.append(inner[inner_i].upper())
+    ''' lookup table - see t.hacker.Test.test_c
+    '''
+    c1 = AA[6] + K
+    c1 = compass[c1]
+    c2 = K + AA[6]
+    c2 = compass[c2]
+    return aa, AA, c1, c2
+
   def fromCircle(self):
     ''' make a circle polygon and a diagonal NW -> SE
         return the points where the diagonal touches the circle
