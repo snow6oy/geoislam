@@ -46,27 +46,6 @@ To overcome this manually set stroke width to an even lower value, e.g. 1mm beco
 Neither sesenta or this project have successful shapely installs.
 Instead, start the `code/recurrink virtual env` and `cd ../geoislam`
 
-## TODO
-
-### Merge shapes that wrap around 
-to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
-
-If a line touches touches South or West border then it should be aligned with North or East border using shapely.tranform. 
-
-```
-            /\
-  +-\/-+  +-\/-+
-  |    |  |    |
-  | /\ |  |    |
-  +-  -+  +----+
-
-  before  after
-```
-
-refactor LineHacker.compute and Eb200.addLines so that compute is split across
-1. Eb200.lengthen()
-2. Eb200.shorten()
-
 ## HOWTO
 
 ### Meander with different pen widths
@@ -121,7 +100,34 @@ To determine which approach works best.
 1. fork the code with the database on main 
 2. develop interfaces so that the same unit tests can be applied to both versions
 
-## Shapes
+## TODO
+
+### Add border to meander
+
+White borders like this need gaps between filled shapes. 
+
+![](images/alhambra.jpg)
+
+Meander has gap and stroke width that control fill behaviour.
+Border is a new metric that can reduce the grid size.
+
+### Merge shapes that wrap around 
+to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
+
+If a line touches touches South or West border then it should be aligned with North or East border using shapely.tranform. 
+
+```
+            /\
+  +-\/-+  +-\/-+
+  |    |  |    |
+  | /\ |  |    |
+  +-  -+  +----+
+
+  before  after
+```
+
+## Add these shapes
 Some nice things to do .. later :grin:
 
 ![](images/zellige.jpg)
+
