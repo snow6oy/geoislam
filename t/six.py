@@ -7,6 +7,7 @@ from six import SixStar
 
 class Test(unittest.TestCase):
 
+  VERBOSE = False
   pp = pprint.PrettyPrinter(indent=2)
 
   def setUp(self):
@@ -214,6 +215,28 @@ class Test(unittest.TestCase):
     svg.render(self.svgfile, petals)
 
   def test_u(self): self.test_o(f='E')
+
+  def test_v(self):
+    ''' visual test of explode 
+      K = k.upper()
+    '''
+    star6 = SixStar(200)
+    inner = list('abdfec')
+    for k in inner:
+      if self.VERBOSE: print(k, end=' ', flush=True)
+      a = star6.explode(k, inner)
+      ''' lookup table - very handy. can pipe to /tmp/
+      '''
+      if self.VERBOSE: 
+        [print(f'{z}:{y}', end=(' '), flush=True) for y, z in enumerate(a)]
+        print() 
+
+  def test_w(self):
+    star6  = SixStar(10)
+    target = 'bf'
+    cp     = star6.compass(target)
+    self.assertEqual('nw', cp[:2])
+    self.assertEqual('ne', cp[2:])
 '''
 the
 end

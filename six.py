@@ -239,6 +239,35 @@ class SixStar(Line): # inherit from Meander
       )
     return petals
 
+  def compass(self, target):
+    ''' find edge associated with target
+    '''
+    target2compass = (
+        dict.fromkeys(['cb', 'ed', 'cf', 'ad'], 'nwsw')
+      | dict.fromkeys(['bf', 'ae'],             'nwne')
+      | dict.fromkeys(['de', 'fc' ,'bc', 'da'], 'nese')
+      | dict.fromkeys(['ea', 'fb'],             'swse')
+    ) 
+    if target in target2compass:
+      return target2compass[target]
+    else:
+      raise KeyError(target)
+
+  def explode(self, k, inner):
+    ''' take a star point (a) and map to the other star points (b-f)
+      AA.append(inner[inner_i].upper())
+    AA = list()
+    k  = K.lower()
+    '''
+    i  = inner.index(k)
+    aa = list()
+    stop = len(inner)
+    for j in range(1, stop):
+      max_i   = stop - j
+      inner_i = i + j if i < max_i else i - max_i
+      aa.append(inner[inner_i])
+    return aa
+
 if __name__ == "__main__":
   ''' hw is the height and width of the cell in mm
       stroke width should be same as pen width e.g. 1 or .5
@@ -264,3 +293,4 @@ if __name__ == "__main__":
 the
 end
 '''
+
