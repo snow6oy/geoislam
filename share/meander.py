@@ -1,8 +1,9 @@
 import pprint
+#from decimal import *
 from shapely.geometry import (
   Point, LineString, LinearRing, MultiLineString, MultiPoint
 )
-from shapely.affinity import rotate
+from shapely.affinity import rotate, scale
 from shapely.ops import linemerge
 
 class Line:
@@ -118,6 +119,18 @@ class Line:
       line_1 = yln
       line_2 = LineString(((X, y), (X, Y)))
     return line_1, line_2, facing
+
+  def border(self, lr, factor=1.00):
+    ''' to create a white border needs a gap to reveal the paper 
+        create the gap by shrinking a linear ring with shapely scale
+       
+    Example with factor 0.75
+  
+    Input : LinearRing([(0, 0), (4, 0), (4, 4), (0, 4)])
+    Output: LINEARRING (0.5 0.5, 3.5 0.5, 3.5 3.5, 0.5 3.5, 0.5 0.5)
+    '''
+    shrunk = scale(lr, xfact=factor, yfact=factor, origin='centroid')
+    return shrunk
 
   def fakePetal(self, hw, geom=LineString()):
     ''' fake petal for testing shapely.rotate

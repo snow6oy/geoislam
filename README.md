@@ -100,7 +100,6 @@ To determine which approach works best.
 1. fork the code with the database on main 
 2. develop interfaces so that the same unit tests can be applied to both versions
 
-## TODO
 
 ### Add border to meander
 
@@ -110,6 +109,26 @@ White borders like this need gaps between filled shapes.
 
 Meander has gap and stroke width that control fill behaviour.
 Border is a new metric that can reduce the grid size.
+
+## TODO
+
+### Size, crop and walk
+
+Sizing takes the height, width of a block and the paper size as inputs.
+It calculates the margin, ensuring that the image is centred and reduces the need for cropping. As sizing works on the bounding box, irregular polygons will still need to be cropped.
+
+Cropping compares the shape boundary and image edge, once tesselated. It uses shapely intersection to remove any area that overhangs the edge.
+
+Walking receives all the objects that compose a bounding box as a template. It copies the template to all the positions permitted by the image size, cropping as necessary. Walking can position objects against either isometric and normal grids. 
+
+
+
+### Tesselate from centre
+Recurrink.block starts from top left (x=0 y=0) and tesselates until bottom right (max_x, max_y). Shapes are cropped to avoid overhanging the intermediate edges. 
+Geomislam needs to use non-square grids. E.g. hexagonal.
+It should start from centre and rotate clockwise from 12 position.
+Stop when boundary is within tesselated shapes collection
+Shapes should then be cropped as above. 
 
 ### Merge shapes that wrap around 
 to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
