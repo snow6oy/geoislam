@@ -3,22 +3,44 @@
 title: geoislam
 
 component t.hacker as th
+note top of th
+  unit tests
+end note
 component share.hacker as sh
+note top of sh
+  transform lines
+  with lengthen, 
+  shorten
+  or locate
+end note
 component eb200 as e2
-component eb200.main as e2m
+rectangle eb200.main as e2m
 note top of e2
  custom logic for
  one geometric design
 end note
-component eb200.testdb as e2t
+component "stars.*" as ss
+note bottom of ss
+  six and eight
+  pointed stars
+end note
 component share.svgmodel as sm
+note bottom of sm
+  write SVG
+end note
 component "share.*" as all
+note bottom of all
+  other geometric
+  clesses, e.g.
+  meander
+end note
 
-e2 <= sh: inherit
-th -- e2t
+
+e2 => sh: line
+e2m -- ss
 th -> e2
 e2m -> e2
 e2m -- sm
 e2 -- all
- 
+
 @enduml
