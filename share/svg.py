@@ -5,7 +5,7 @@ from shapely.geometry import Polygon
 
 class SvgModel:
 
-  def __init__(self, clen, stroke_width=1):
+  def __init__(self, clen, stroke_width=1, hw=tuple()):
     self.border = 0
     self.unit   = 'mm'
     self.gridsz = (clen, clen)
@@ -13,6 +13,10 @@ class SvgModel:
     self.viewbx = (clen, clen)  
     self.clen   = clen          # for SVG comment
     self.swd    = stroke_width
+    if hw:  # override cell len
+      h, w        = hw
+      self.gridsz = (h, w)
+      self.viewbx = (h, w)  
 
   def render(self, model, shapes):
     self.setSvgHeader()
@@ -25,7 +29,9 @@ class SvgModel:
     ''' create an SVG document
     '''
     for shape in shapes: # a list of LineStrings
-      #print(shape.geom_type)
+      if shape.geom_type not in ['LinearRing', 'LineString']: 
+        print(f'ignoring {shape.geom_type} because we need coordinates')
+        continue
       uniqid += 1
       p       = ET.SubElement(g, f"{self.ns}{elem}", id=str(uniqid))
       coords  = list(shape.coords)
