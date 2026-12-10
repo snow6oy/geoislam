@@ -92,43 +92,72 @@ Shapes can be created either by the Makefile recipes, or with custom code.
 Inputs to `.fromCircle()` include a centre point so shapes can be offset
 With shapely.intersect shapes that overhang the cell boundary can be cropped.
 
-### Data or algorithm ?
-The custom script can either use a database to transform geometries, or an algorithm.
-The algorithm uses a template to generate eight stars. The database contains entries for each star.
+### Replicate a star petal
+Instead of duplicating code use an algorithm with a template to generate a star petal. Check the star classes (six and eight) for their `explode` function.
 
-To determine which approach works best.
-1. fork the code with the database on main 
-2. develop interfaces so that the same unit tests can be applied to both versions
-
-
-### Add border to meander
+### Add border to a meandered shape
 
 White borders like this need gaps between filled shapes. 
 
 ![](images/alhambra.jpg)
 
-Meander has gap and stroke width that control fill behaviour.
-Border is a new metric that can reduce the grid size.
+Meander accepts `gap` and `stroke width` inputs to control how a linear ring is filled.
+Border is a new function that uses shapely scale to add padding.
+```
+linear_ring = Line.border(linear_ring, factor=.80)
+```
 
 ## TODO
 
+1. write unit tests and release share/tesselate v1 (cartesian only)
+2. refactor SVG to improve render for Groups and Styles
+3. develop isogrid.py into share/tesselate v2
+
 ### Size, crop and walk
 
-Sizing takes the height, width of a block and the paper size as inputs.
+__Sizing__ takes the height, width of a block and the paper size as inputs.
 It calculates the margin, ensuring that the image is centred and reduces the need for cropping. As sizing works on the bounding box, irregular polygons will still need to be cropped.
 
-Cropping compares the shape boundary and image edge, once tesselated. It uses shapely intersection to remove any area that overhangs the edge.
+__Cropping__ compares the shape boundary and image edge, once tesselated. It uses shapely intersection to remove any area that overhangs the edge.
+Shapes are cropped to avoid overhanging the intermediate edges.  
+OPTONS
+1. crop entire block
+2. crop shape in block, e.g. petal
+3. crop linestring in meandered shape
+4. crop linearring BEFORE meander and then meander cropped ring
 
-Walking receives all the objects that compose a bounding box as a template. It copies the template to all the positions permitted by the image size, cropping as necessary. Walking can position objects against either isometric and normal grids. 
-
-
-
-### Tesselate from centre
-Recurrink.block starts from top left (x=0 y=0) and tesselates until bottom right (max_x, max_y). Shapes are cropped to avoid overhanging the intermediate edges. 
-Geomislam needs to use non-square grids. E.g. hexagonal.
-It should start from centre and rotate clockwise from 12 position.
+__Walking__ receives all the objects that compose a bounding box as a template. It copies the template to all the positions permitted by the image size, cropping as necessary. Walking can position objects against either isometric and normal grids.  
+OPTIONS
+1. start from top left (x=0 y=0) and tesselates until bottom right (max_x, max_y). 
+2. start from centre and rotate clockwise from 12 position.
 Stop when boundary is within tesselated shapes collection
-Shapes should then be cropped as above. 
+
+### Isometric grids
+Geomislam needs to use isometric grids. For example. eb202 has a block that is hexagonal. 
+1. Sizing a grid for walk with cols and rows. 
+How to determine the cols/rows from paper size. E.g. how many cols/rows for A4 ?
+2. Cropping. The ISO grid is a diamond, but IMG from Sizing is a rectangle. 
+Use transform to re-position the diamon so it surrounds IMG?
+Inkscape does this with RESIZE TO IMAGE feature.
+2. Walking with cols/rows?
+
+### Refactor SVG
+Currently render() accepts a Python list of geometries.
+Geometries can be either a LinearRing or LineString.
+
+Proposals 
+OPTION ONE
+keeps list for LinearRings only. Always black.
+Add another function for MultiLineStrings. e.g. renderMany(mls)
+Each MLS has a group of linestrings, e.g. petals with same colour.
+For each group, create an SVG group and increment the colour.
+OPTION TWO
+refactor so that init accepts styles that will be used by default
+render accepts shapes and optonal style. A new group is made
+This option requires svgHeader and write() functions to be decoupled.
+Also need to maintain state of ID between calls to render(l1) render(l2) ..
+
+
 
 ### Merge shapes that wrap around 
 to simpliy how shapes are filled, any that touch the border should be merged with its mirror before filling.
