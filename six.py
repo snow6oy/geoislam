@@ -285,7 +285,8 @@ if __name__ == "__main__":
   star6   = SixStar(a.hw, stroke_width=a.swd)
   svg     = SvgModel(a.hw, stroke_width=a.swd)
   svgdata = star6.draw(a)
-  svg.render(a.svgfile, svgdata)
+  svg.render(svgdata)
+  svg.write(a.svgfile)
 '''
 the
 end

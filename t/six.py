@@ -21,7 +21,8 @@ class Test(unittest.TestCase):
     svg     = SvgModel(hw)
     points  = star6.fromCircle(facing=f)
     triangl = star6.twoTriangles(points)
-    svg.render(self.svgfile, triangl)
+    svg.render(triangl)
+    svg.write(self.svgfile)
 
   def test_b(self): self.test_a(hw=40)
   def test_q(self): self.test_a(f='E')
@@ -41,7 +42,8 @@ class Test(unittest.TestCase):
     hxgn    = star6.hexagonPoints(t1, t2)
     edge    = star6.drawEdge(triangl, hxgn, facing=f)
     #self.pp.pprint(edge)
-    svg.render(self.svgfile, [edge])
+    svg.render([edge])
+    svg.write(self.svgfile)
 
   def test_r(self): self.test_c(f='E')
 
@@ -58,7 +60,8 @@ class Test(unittest.TestCase):
     hxpt    = star6.hexagonPoints(t1, t2, pos=pos)
     hexagon = star6.hexagon(hxpt, pos=pos, facing=f)
     #self.pp.pprint(hexagon)
-    svg.render(self.svgfile, [hexagon])
+    svg.render([hexagon])
+    svg.write(self.svgfile)
 
   def test_p(self): self.test_d(pos='outer', f='E')
   def test_s(self): self.test_d(pos='inner', f='E')
@@ -76,7 +79,8 @@ class Test(unittest.TestCase):
     stripes    = list()
     ls         = m2.meanderTriangle(hf, l1, l2, l3)
     stripes.append(ls)
-    svg.render('six_test_e', stripes)
+    svg.render(stripes)
+    svg.write(self.svgfile)
 
   def test_f(self, hw=24):
     ''' hexagon points
@@ -115,7 +119,8 @@ class Test(unittest.TestCase):
     ls         = star6.drawPetals(opposites)
     stripes    = list()
     stripes.append(ls)
-    svg.render('six_test_h', ls)
+    svg.render(ls)
+    svg.write(self.svgfile)
 
   def test_l(self): self.test_h(pair_index=1)
   def test_m(self): self.test_h(pair_index=2)
@@ -134,7 +139,8 @@ class Test(unittest.TestCase):
     ls      = star6.drawPetals(petals)
     stripes = list()
     stripes.append(ls)
-    svg.render(self.svgfile, ls)
+    svg.render(ls)
+    svg.write(self.svgfile)
 
   def test_j(self):
     ''' meander hexagon
@@ -161,7 +167,8 @@ class Test(unittest.TestCase):
     g1, g2, _ = star6.guidelinesXy(hexagon)
     stripes   = star6.grid(g1, g2, gap=swd)
     stripes.append(hexagon)
-    svg.render('six_test_j', stripes)
+    svg.render(stripes)
+    svg.write(self.svgfile)
 
   def test_k(self, f='N'): 
     ''' draw hexagon as line string
@@ -179,7 +186,8 @@ class Test(unittest.TestCase):
     gl1, gl2, facing = star6.guidelinesXy(hexagon)
     grid    = star6.grid(gl1, gl2)
     lnstr   = star6.meanderShape(hexagon, grid, facing)
-    svg.render(self.svgfile, [lnstr])
+    svg.render([lnstr])
+    svg.write(self.svgfile)
 
   def test_t(self): self.test_k(f='E')
 
@@ -199,7 +207,8 @@ class Test(unittest.TestCase):
     line             = m2.meanderShape(lrg, grid, facing)
 
     stripes.append(line)
-    svg.render('six_test_n', stripes)
+    svg.render(stripes)
+    svg.write(self.svgfile)
 
   def test_o(self, f='N'):
     ''' visual petal test two axis meander
@@ -212,7 +221,8 @@ class Test(unittest.TestCase):
     hexagon = star6.hexagonPoints(t1, t2)
     plines  = star6.petalLines(triangl, hexagon, facing=f)
     petals  = star6.drawPetalsTwoAxis(plines)
-    svg.render(self.svgfile, petals)
+    svg.render(petals)
+    svg.write(self.svgfile)
 
   def test_u(self): self.test_o(f='E')
 

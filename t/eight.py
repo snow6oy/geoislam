@@ -28,7 +28,8 @@ class Test(unittest.TestCase):
     ))
     ring   = LinearRing(coords)
     svg    = SvgModel(20)
-    svg.render('eight_test_a', [ring])
+    svg.render([ring])
+    svg.write(self.svgfile)
 
   def test_b(self):
     ''' test data to meander octagon
@@ -65,7 +66,8 @@ class Test(unittest.TestCase):
       [drawn.append(c) for c in list(stripe.coords)]
     lstr = LineString(drawn)
     svg  = SvgModel(8, stroke_width=.5)
-    svg.render('eight_test_b', [lstr])
+    svg.render([lstr])
+    svg.write(self.svgfile)
 
   def test_c(self):
     ''' make an SVG of petals
@@ -76,7 +78,8 @@ class Test(unittest.TestCase):
     nw, se  = star8.fromCircle()
     polygn  = star8.polygonFromDiagonal(nw, se)
     petals  = star8.drawPetalsFourAxis(polygn)
-    svg.render(self.svgfile, petals)
+    svg.render(petals)
+    svg.write(self.svgfile)
 
   def test_d(self):
     ''' use inkscape stroke colour to see where
@@ -94,7 +97,8 @@ class Test(unittest.TestCase):
     g1, g2, _ = star8.guidelinesXy(octagon)
     stripes   = star8.grid(g1, g2, gap=swd)
     stripes.append(octagon)
-    svg.render('eight_test_d', stripes)
+    svg.render(stripes)
+    svg.write(self.svgfile)
 
   def test_e(self):
     ''' make an SVG of petals with meander v2
@@ -105,7 +109,8 @@ class Test(unittest.TestCase):
     nw, se  = star8.fromCircle()
     polygn  = star8.polygonFromDiagonal(nw, se)
     petals  = star8.drawPetals(polygn)
-    svg.render('eight_test_e', petals)
+    svg.render(petals)
+    svg.write(self.svgfile)
 
   def test_f(self, pos='inner', f='N'):
     ''' make SVGs for inner or outer octagons
@@ -126,7 +131,8 @@ class Test(unittest.TestCase):
       outer   = star8.octagonPoints(polygn, pos='outer')
       octagon = star8.octagon(outer, facing=f)
       shapes.append(octagon)
-    svg.render(self.svgfile, shapes)
+    svg.render(shapes)
+    svg.write(self.svgfile)
 
     '''
     self.pp.pprint(polygn)

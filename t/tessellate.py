@@ -42,7 +42,8 @@ class Test(unittest.TestCase):
     cells = t.walk(hw, block, img)
     #self.pp.pprint(cells)
     svgdata.extend(cells)
-    svg.render(self.svgfile, svgdata)
+    svg.render(svgdata)
+    svg.write(self.svgfile)
 
   def test_c(self):
     ''' work paused as  walkIso is broken ...

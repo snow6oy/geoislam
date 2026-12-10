@@ -221,7 +221,8 @@ if __name__ == "__main__":
   star8  = EightStar(a.hw, stroke_width=a.swd)
   svg    = SvgModel(a.hw, stroke_width=a.swd)
   svgdata = star8.draw(a)
-  svg.render(a.svgfile, svgdata)
+  svg.render(svgdata)
+  svg.write(a.svgfile)
 '''
 the
 end

@@ -17,14 +17,14 @@ class SvgModel:
       h, w        = hw
       self.gridsz = (h, w)
       self.viewbx = (h, w)  
-
-  def render(self, model, shapes):
     self.setSvgHeader()
-    elem    = 'polyline'
-    uniqid  = 1 # xml elements must have unique IDs
-    style   = f'fill:none;stroke:#000;stroke-width:{self.swd}'
 
-    g = ET.SubElement(self.root, f"{self.ns}g", id=str(uniqid))
+  def render(self, shapes, stroke=None):
+    elem   = 'polyline'
+    stroke = stroke if stroke else '#000'
+    style  = f'fill:none;stroke:{stroke};stroke-width:{self.swd}'
+
+    g = ET.SubElement(self.root, f"{self.ns}g", id=str(self.uniqid))
     g.set('style', style)  # 'fill:#FFF;stroke:#000;stroke-width:1'
     ''' create an SVG document
     '''
@@ -32,16 +32,14 @@ class SvgModel:
       if shape.geom_type not in ['LinearRing', 'LineString']: 
         print(f'ignoring {shape.geom_type} because we need coordinates')
         continue
-      uniqid += 1
-      p       = ET.SubElement(g, f"{self.ns}{elem}", id=str(uniqid))
+      self.uniqid += 1
+      p       = ET.SubElement(g, f"{self.ns}{elem}", id=str(self.uniqid))
       coords  = list(shape.coords)
       points  = str()
       for c in coords:
         coord = ','.join(map(str, c))
         points += f"{coord} "
         p.set("points", points.strip())
-
-    self.write(f'tmp/{model}.svg')
 
   def setSvgHeader(self):
     ''' start the markup
@@ -64,8 +62,10 @@ class SvgModel:
     #ET.dump(root)
     self.ns = '{http://www.w3.org/2000/svg}'
     self.root = root
+    self.uniqid  = 1 # xml elements must have unique IDs
 
   def write(self, svgfile):
+    svgfile = f'tmp/{svgfile}.svg'
     tree = ET.ElementTree(self.root)
     ET.indent(tree, level=0)
     tree.write(svgfile)
