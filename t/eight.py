@@ -1,7 +1,7 @@
 import unittest
 import pprint
 from shapely.geometry import LinearRing, LineString, MultiLineString
-from share import SvgModel, Line, CompassPoints, LineHacker2
+from share import SvgModel, Line, CompassPoints, LineHacker
 from eight import EightStar
 
 class Test(unittest.TestCase):
@@ -154,12 +154,14 @@ class Test(unittest.TestCase):
   def test_k(self):
     ''' visual test of explode 
     '''
-    lhk = LineHacker2('zz')
+    hw    = 56 # 24
+    star8 = EightStar(hw)
+    
     inner = list('abdfhgec')
     for k in inner:
       K = k.upper()
       if self.VERBOSE: print(K, end=' ', flush=True)
-      a, A, c1, c2 = lhk.explode(K, inner)
+      a, A, c1, c2 = star8.explode(K, inner)
       ''' lookup table - very handy. can pipe to /tmp/
       '''
       if self.VERBOSE: 
