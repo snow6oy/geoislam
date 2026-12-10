@@ -1,6 +1,5 @@
 import pprint
 from shapely.geometry import Point, LineString, Polygon, LinearRing
-from circle import Circle
 from share import Line
 
 class SixStar(Line): # inherit from Meander
@@ -157,11 +156,9 @@ class SixStar(Line): # inherit from Meander
         D   E            E  F
           F
     '''
-    c      = Circle()
-    geom   = { 'size': 'medium' }
-    radius = c.getRadius(geom['size'], self.hw, 0) # ignore self.swd
+    radius = self.hw / 2 
     if centre: x, y = centre
-    else     : x, y = (self.hw / 2), (self.hw / 2)
+    else     : x, y = radius, radius
     circle = Point(x, y).buffer(radius, quad_segs=3)
     #print(f'{self.hw} {X=} {x=} {Y=} {y=} {radius=} ')
     if facing == 'N':
