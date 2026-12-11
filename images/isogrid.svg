@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 194.95572 112.6732"
+   width="194.95572mm"
+   height="112.6732mm"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="isogrid_1.svg"
+   inkscape:version="1.4.3 (0d15f750, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="marker5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Wide, heavy arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="m 1,0 -3,3 h -2 l 3,-3 -3,-3 h 2 z"
+         id="path5" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#cccccc"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="1"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="1.0830278"
+     inkscape:cx="378.56831"
+     inkscape:cy="140.80895"
+     inkscape:current-layer="svg1" />
+  <!-- cell length: 150.0-->
+  <g
+     id="1"
+     style="fill:none;stroke:#000000;stroke-width:0.2"
+     transform="translate(65.001905,0.08660254)">
+    <polyline
+       id="49"
+       points="47.63139720814413,52.49999999999999 51.96152422706632,54.99999999999999 47.63139720814413,57.49999999999999 43.30127018922194,54.99999999999999 47.63139720814413,52.49999999999999"
+       style="stroke:#d40000;stroke-width:1;stroke-dasharray:none" />
+    <g
+       id="g1"
+       style="fill:none;stroke:#0088aa;stroke-width:0.2">
+      <polyline
+         id="2"
+         points="0.0,0.0 -64.9519052838329,37.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="3"
+         points="4.330127018922194,2.4999999999999996 -60.62177826491071,39.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="4"
+         points="8.660254037844387,4.999999999999999 -56.29165124598852,42.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="5"
+         points="12.99038105676658,7.499999999999999 -51.96152422706632,44.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="6"
+         points="17.320508075688775,9.999999999999998 -47.63139720814413,47.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="7"
+         points="21.65063509461097,12.499999999999998 -43.30127018922194,49.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="8"
+         points="25.98076211353316,14.999999999999998 -38.97114317029974,52.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="9"
+         points="30.310889132455355,17.499999999999996 -34.64101615137755,54.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="10"
+         points="34.64101615137755,19.999999999999996 -30.310889132455355,57.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="11"
+         points="38.97114317029974,22.499999999999996 -25.98076211353316,59.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="12"
+         points="43.30127018922194,24.999999999999996 -21.65063509461097,62.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="13"
+         points="47.63139720814413,27.499999999999996 -17.320508075688775,64.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="14"
+         points="51.96152422706632,29.999999999999996 -12.99038105676658,67.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="15"
+         points="56.29165124598852,32.49999999999999 -8.660254037844387,69.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="16"
+         points="60.62177826491071,34.99999999999999 -4.330127018922194,72.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="17"
+         points="64.9519052838329,37.49999999999999 0.0,74.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="18"
+         points="69.2820323027551,39.99999999999999 4.330127018922194,77.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="19"
+         points="73.6121593216773,42.49999999999999 8.660254037844387,79.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="20"
+         points="77.94228634059948,44.99999999999999 12.99038105676658,82.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="21"
+         points="82.27241335952168,47.49999999999999 17.320508075688775,84.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="22"
+         points="86.60254037844388,49.99999999999999 21.65063509461097,87.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="23"
+         points="90.93266739736606,52.49999999999999 25.98076211353316,89.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="24"
+         points="95.26279441628826,54.99999999999999 30.310889132455355,92.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="25"
+         points="99.59292143521046,57.49999999999999 34.64101615137755,94.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="26"
+         points="103.92304845413264,59.99999999999999 38.97114317029974,97.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="27"
+         points="108.25317547305484,62.49999999999999 43.30127018922194,99.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="28"
+         points="112.58330249197704,64.99999999999999 47.63139720814413,102.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="29"
+         points="116.91342951089922,67.49999999999999 51.96152422706632,104.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="30"
+         points="121.24355652982142,69.99999999999999 56.29165124598852,107.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="31"
+         points="125.57368354874362,72.49999999999999 60.62177826491071,109.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="32"
+         points="129.9038105676658,74.99999999999999 64.9519052838329,112.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="33"
+         points="0.0,0.0 129.9038105676658,74.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="34"
+         points="-4.330127018922194,2.4999999999999996 125.57368354874362,77.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="35"
+         points="-8.660254037844387,4.999999999999999 121.24355652982142,79.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="36"
+         points="-12.99038105676658,7.499999999999999 116.91342951089922,82.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="37"
+         points="-17.320508075688775,9.999999999999998 112.58330249197704,84.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="38"
+         points="-21.65063509461097,12.499999999999998 108.25317547305484,87.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="39"
+         points="-25.98076211353316,14.999999999999998 103.92304845413264,89.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="40"
+         points="-30.310889132455355,17.499999999999996 99.59292143521046,92.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="41"
+         points="-34.64101615137755,19.999999999999996 95.26279441628826,94.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="42"
+         points="-38.97114317029974,22.499999999999996 90.93266739736606,97.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="43"
+         points="-43.30127018922194,24.999999999999996 86.60254037844388,99.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="44"
+         points="-47.63139720814413,27.499999999999996 82.27241335952168,102.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="45"
+         points="-51.96152422706632,29.999999999999996 77.94228634059948,104.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="46"
+         points="-56.29165124598852,32.49999999999999 73.6121593216773,107.49999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="47"
+         points="-60.62177826491071,34.99999999999999 69.2820323027551,109.99999999999999"
+         style="stroke:#0088aa" />
+      <polyline
+         id="48"
+         points="-64.9519052838329,37.49999999999999 64.9519052838329,112.49999999999999"
+         style="stroke:#0088aa" />
+    </g>
+  </g>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;white-space:pre;inline-size:51.1535;fill:#d40000;stroke:#0088aa;stroke-width:1;stroke-dasharray:none"
+     x="136.80782"
+     y="19.299673"
+     id="text1"
+     transform="rotate(30.076273,120.92513,3.8921312)"><tspan
+       x="136.80782"
+       y="19.299673"
+       id="tspan5"><tspan
+         style="font-size:8.46667px;fill:#000000;stroke:none"
+         id="tspan4">Cols=30</tspan></tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:none;stroke-width:1;stroke-dasharray:none"
+     x="-4.5572152"
+     y="26.551521"
+     id="text2"
+     transform="rotate(-29.184137)"><tspan
+       sodipodi:role="line"
+       id="tspan2"
+       style="stroke-width:1"
+       x="-4.5572152"
+       y="26.551521">Rows=15</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:none;stroke-width:1;stroke-dasharray:none"
+     x="12.155825"
+     y="86.605888"
+     id="text3"><tspan
+       sodipodi:role="line"
+       id="tspan3"
+       style="stroke-width:1"
+       x="12.155825"
+       y="86.605888">Cell=16, 5</tspan></text>
+  <path
+     style="fill:none;stroke:#000000;stroke-width:0.763328;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker5)"
+     d="M 108.75354,57.613371 C 78.047558,80.902881 61.845678,82.291253 61.845678,82.291253"
+     id="path3" />
+</svg>
