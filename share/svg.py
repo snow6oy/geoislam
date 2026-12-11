@@ -65,7 +65,7 @@ class SvgModel:
     self.uniqid  = 1 # xml elements must have unique IDs
 
   def write(self, svgfile):
-    svgfile = f'tmp/{svgfile}.svg'
+    svgfile = f'tests/{svgfile}.svg'
     tree = ET.ElementTree(self.root)
     ET.indent(tree, level=0)
     tree.write(svgfile)
