@@ -67,3 +67,15 @@ class Test(unittest.TestCase):
     svg.render(cells, stroke='#fc0')
     svg.write(self.svgfile)
 
+  def test_g(self):
+    ''' same inputs as test_c but to a grid centred in cartesian plane
+    '''
+    svg   = SvgModel(12, hw=(12, 8), stroke_width=.2)
+    lines = self.ig.isometricGrid3(cols=12)
+    svg.render(lines)
+    svg.write(self.svgfile)
+'''
+the
+end
+'''
+

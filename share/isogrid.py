@@ -13,6 +13,26 @@ class Isogrid:
   def toIso(self, x: float, y: float, z: float = 0.0) -> tuple[float, float]:
     return ((x - y) * self.COS30, (x + y) * self.SIN30 + z)
 
+  def isometricGrid3(
+    self, cols: int = 8, rows: int = 8, step: float = 1.0
+  ) -> list[LineString]:
+    ''' align grid with page centre
+    '''
+    lines = list()
+    x_min, x_max = -cols * step / 2, cols * step / 2
+    y_min, y_max = -rows * step / 2, rows * step / 2
+    print(f'{x_min=} {x_max=} {y_min=} {y_max=}')
+
+    for i in range(cols + 1):
+      x = (i - cols / 2) * step
+      lines.append(LineString([self.toIso(x, y_min), self.toIso(x, y_max)]))
+
+    for j in range(rows + 1):
+      y = (j - rows / 2) * step
+      lines.append(LineString([self.toIso(x_min, y), self.toIso(x_max, y)]))
+
+    return lines
+
   def isometricGrid2(
     self, cols: int = 8, rows: int = 8, step: float = 1.0
   ) -> MultiLineString:
