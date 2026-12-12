@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.0 8.0" width="8.0mm" height="8.0mm" style="border: 0mm solid #000000;">
-  <!-- cell length: 8.0-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="8mm" height="8mm" style="border: 0mm solid #000000;">
+  <!-- cell length: 8-->
   <g id="1" style="fill:none;stroke:#000;stroke-width:0.2">
     <polyline id="2" points="0.0,0.0 -6.92820323027551,3.9999999999999996" />
     <polyline id="3" points="0.8660254037844387,0.49999999999999994 -6.062177826491071,4.499999999999999" />

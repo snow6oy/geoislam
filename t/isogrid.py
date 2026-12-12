@@ -25,31 +25,16 @@ class Test(unittest.TestCase):
       ic = ig.toIso(x=x, y=y, z=1.0)
       self.assertEqual(ic, expected[i])
 
-  def test_b(self, cols=8, rows=8, step=1.0):
-    ''' isometric grid with even cols and rows
+  def test_b(self):
+    ''' isometric grid, centred in iso project with default inputs
     '''
-    hwc = cols * step
-    hwr = rows * step
-    svg = SvgModel(hwc, hw=(hwc, hwr), stroke_width=.2)
-    #print(f'{hw=} {h2=} {s=}')
-    lines = self.ig.isometricGrid(cols=cols, rows=rows, step=step)
-    #print(f'{hw=} {h2=} lines={len(lines)}')
-    svg.render(lines)
-    svg.write(self.svgfile)
-
-  def test_c(self): self.test_b(cols=12)
-  def test_d(self): self.test_b(cols=12, step=5.0)
-
-  def test_g(self):
-    ''' same inputs as test_c but to a grid centred in cartesian plane
-    '''
-    svg   = SvgModel(12, hw=(12, 8), stroke_width=.2)
-    lines = self.ig.isometricGrid3(cols=12, midpoint=(6, 4))
+    svg   = SvgModel(8, hw=(8, 8), stroke_width=.2)
+    lines = self.ig.isometricGrid()
     svg.render(lines)
     svg.write(self.svgfile)
 
   # TODO fix offset once grid is centred
-  def test_e(self):
+  def test_c(self):
     ''' one cell
     '''
     svg   = SvgModel(8, stroke_width=.2)
@@ -59,7 +44,7 @@ class Test(unittest.TestCase):
     svg.render(cell, stroke='#f00')
     svg.write(self.svgfile)
 
-  def test_f(self):
+  def test_d(self):
     ''' all cells
     '''
     svg   = SvgModel(8, stroke_width=.2)
@@ -68,6 +53,24 @@ class Test(unittest.TestCase):
     cells = self.ig.allCells()
     svg.render(cells, stroke='#fc0')
     svg.write(self.svgfile)
+
+  ''' tests for the project isogrid to centred in the viewbox
+  '''
+  def test_e(self, cols=8, rows=8, step=1.0, midpoint=(0, 0)):
+    ''' same inputs as test_c but to a grid centred in cartesian plane
+    '''
+    hwc = cols * step
+    hwr = rows * step
+    svg = SvgModel(hwc, hw=(hwc, hwr), stroke_width=.2)
+    lines = self.ig.isometricGrid2(
+      cols=cols, rows=rows, step=step, midpoint=midpoint
+    )
+    svg.render(lines)
+    svg.write(self.svgfile)
+
+  def test_f(self): self.test_e(cols=12, midpoint=(6, 4))
+  def test_g(self): self.test_e(cols=12, step=5.0)
+  def test_h(self): self.test_e(midpoint=(4, 4))
 
 '''
 the

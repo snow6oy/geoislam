@@ -13,48 +13,35 @@ class Isogrid:
   def toIso(self, x: float, y: float, z: float = 0.0) -> tuple[float, float]:
     return ((x - y) * self.COS30, (x + y) * self.SIN30 + z)
 
-  def isometricGrid3(
-    self, cols: int = 8, rows: int = 8, step: float = 1.0, midpoint: tuple = ()
-  ) -> list[LineString]:
-    lines = list()
-    x_mp, y_mp   = midpoint
-    x_min, x_max = x_mp + (-cols * step / 2), x_mp + (cols * step / 2)
-    y_min, y_max = y_mp + (-rows * step / 2), y_mp + (rows * step / 2)
-
-    for i in range(cols + 1):
-      x = x_mp + (i - cols / 2 * step)
-      print(f'{x=} {x_mp=} {x_min=} {x_max=}')
-      lines.append(LineString([self.toIso(x, y_min), self.toIso(x, y_max)]))
-
-    print()
-    for j in range(rows + 1):
-      y = y_mp + (j - rows / 2 * step)
-      print(f'{y=} {y_mp=} {y_min=} {y_max=}')
-      lines.append(LineString([self.toIso(x_min, y), self.toIso(x_max, y)]))
-
-    return lines
-
   def isometricGrid2(
-    self, cols: int = 8, rows: int = 8, step: float = 1.0, midpoint: tuple = ()
-  ) -> list[LineString]:
-    ''' align grid with page centre
-    '''
-    lines = list()
+    self,
+    cols: int = 8,
+    rows: int = 8,
+    step: float = 1.0,
+    midpoint: tuple[float, float] = (0.0, 0.0),
+) -> list[LineString]:
+    mid_x, mid_y = midpoint
+
+    print(f'{mid_x} {mid_y}')
+    def project(x: float, y: float) -> tuple[float, float]:
+      iso_x, iso_y = self.toIso(x, y)
+      return iso_x + mid_x, iso_y + mid_y
+
     x_min, x_max = -cols * step / 2, cols * step / 2
     y_min, y_max = -rows * step / 2, rows * step / 2
-    #print(f'{x_min=} {x_max=} {y_min=} {y_max=}')
+    lines = []
 
     for i in range(cols + 1):
-      x = (i - cols / 2) * step
-      lines.append(LineString([self.toIso(x, y_min), self.toIso(x, y_max)]))
+        x = x_min + i * step
+        lines.append(LineString([project(x, y_min), project(x, y_max)]))
 
     for j in range(rows + 1):
-      y = (j - rows / 2) * step
-      lines.append(LineString([self.toIso(x_min, y), self.toIso(x_max, y)]))
+        y = y_min + j * step
+        lines.append(LineString([project(x_min, y), project(x_max, y)]))
 
     return lines
 
-  # TODO remove this version on e fully tested
+  # TODO remove this version once the cell methods align with centred ver
   def isometricGrid(
     self, cols: int=8, rows: int=8, step: float=1.0
   )-> list[LineString]:
