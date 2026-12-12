@@ -1,13 +1,9 @@
 import unittest
 import pprint
-'''
-, Point, LineString, MultiLineString
-from shapely.affinity import rotate
-from shapely import transform
-'''
 from shapely.geometry import LinearRing
 from share import SvgModel, Tessellate
 from six import SixStar
+from share.isogrid import Isogrid
 
 class Test(unittest.TestCase):
 
@@ -56,3 +52,26 @@ class Test(unittest.TestCase):
     hexagon = star6.hexagon(hxp, pos='outer', facing='N')
     #self.pp.pprint(hexagon)
     # TODO send hexagon to Tessellate
+
+  def test_d(self):
+    ''' sizing output generates an isogrid
+    '''
+    t       = Tessellate()
+    ig      = Isogrid()
+
+    step = 5
+    cols, rows = 10, 10
+    psz  = cols * step, rows * step
+    img  = t.sizing(step, paper_size=psz)   # override A4 default
+    p    = img.centroid
+    svg  = SvgModel(None, hw=psz, stroke_width=.1)
+    lines = ig.isometricGrid2(
+      cols=cols, rows=rows, step=step, midpoint=tuple([p.x, p.y])
+    )
+    svg.render(lines, stroke='#3495eb')
+    svg.write(self.svgfile)
+
+'''
+the
+end
+'''

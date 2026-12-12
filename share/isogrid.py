@@ -22,7 +22,6 @@ class Isogrid:
 ) -> list[LineString]:
     mid_x, mid_y = midpoint
 
-    print(f'{mid_x} {mid_y}')
     def project(x: float, y: float) -> tuple[float, float]:
       iso_x, iso_y = self.toIso(x, y)
       return iso_x + mid_x, iso_y + mid_y
