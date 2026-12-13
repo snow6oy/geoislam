@@ -13,7 +13,6 @@ class Test(unittest.TestCase):
   def setUp(self):
     filename     = self.id().split('.')
     self.svgfile = f'{filename[1]}_{filename[3]}'
-    self.ig      = Isogrid()
 
   def test_a(self):
     ''' check values from to_iso match expected
@@ -28,8 +27,9 @@ class Test(unittest.TestCase):
   def test_b(self):
     ''' isometric grid, centred in iso project with default inputs
     '''
+    ig    = Isogrid()
     svg   = SvgModel(8, hw=(8, 8), stroke_width=.2)
-    lines = self.ig.gridLines()
+    lines = ig.gridLines()
     svg.render(lines)
     svg.write(self.svgfile)
 
@@ -37,23 +37,25 @@ class Test(unittest.TestCase):
   def test_c(self):
     ''' one cell
     '''
+    ig    = Isogrid(midpoint=(4, 4))
     svg   = SvgModel(8, stroke_width=.2)
     #lines = self.ig.isometricGrid()
-    lines = self.ig.gridLines(midpoint=(4, 4))
+    lines = ig.gridLines()
     svg.render(lines)
-    cell  = self.ig.oneCell(cols=6, rows=4, midpoint=(4, 4))
+    cell  = ig.oneCell(col=6, row=4)
     svg.render(cell, stroke='#f00')
-    cell  = self.ig.oneCell(cols=4, rows=6, midpoint=(4, 4))
+    cell  = ig.oneCell(col=4, row=6)
     svg.render(cell, stroke='#00f')
     svg.write(self.svgfile)
 
   def test_d(self):
     ''' all cells
     '''
+    ig    = Isogrid(midpoint=(4, 4))
     svg   = SvgModel(8, stroke_width=.2)
-    lines = self.ig.gridLines(midpoint=(4, 4))
+    lines = ig.gridLines()
     svg.render(lines)
-    cells = self.ig.allCells(midpoint=(4, 4))
+    cells = ig.allCells()
     svg.render(cells, stroke='#fc0')
     svg.write(self.svgfile)
 
@@ -62,12 +64,11 @@ class Test(unittest.TestCase):
   def test_e(self, cols=8, rows=8, step=1.0, midpoint=(0, 0)):
     ''' same inputs as test_c but to a grid centred in cartesian plane
     '''
+    ig  = Isogrid(cols=cols, rows=rows, step=step, midpoint=midpoint)
     hwc = cols * step
     hwr = rows * step
     svg = SvgModel(hwc, hw=(hwc, hwr), stroke_width=.2)
-    lines = self.ig.gridLines(
-      cols=cols, rows=rows, step=step, midpoint=midpoint
-    )
+    lines = ig.gridLines()
     svg.render(lines)
     svg.write(self.svgfile)
 
@@ -76,8 +77,9 @@ class Test(unittest.TestCase):
   def test_h(self): self.test_e(midpoint=(4, 4))
 
   def test_i(self):
+    ig = Isogrid()
     points = [
-      self.ig.project(col=i, row=0, cols=8, rows=8, step=1.0, midpoint=(0, 0)) 
+      ig.project(col=i, row=0)
       for i in range(8)
     ]
     [ self.assertAlmostEqual(points[j][1], y) 

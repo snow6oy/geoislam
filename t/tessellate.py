@@ -57,17 +57,18 @@ class Test(unittest.TestCase):
     ''' sizing output generates an isogrid
     '''
     t       = Tessellate()
-    ig      = Isogrid()
 
     step = 5
     cols, rows = 10, 10
     psz  = cols * step, rows * step
     img  = t.sizing(step, paper_size=psz)   # override A4 default
     p    = img.centroid
-    svg  = SvgModel(None, hw=psz, stroke_width=.1)
-    lines = ig.gridLines(
+
+    ig   = Isogrid(
       cols=cols, rows=rows, step=step, midpoint=tuple([p.x, p.y])
     )
+    svg  = SvgModel(None, hw=psz, stroke_width=.1)
+    lines = ig.gridLines()
     svg.render(lines, stroke='#3495eb')
     svg.write(self.svgfile)
 
@@ -76,17 +77,15 @@ class Test(unittest.TestCase):
         fit in the cartesian space defined by viewbox
         written by copilot
     '''
-    t       = Tessellate()
-    ig      = Isogrid()
-    step    = 5
+    t          = Tessellate()
+    step       = 5
     cols, rows = 5, 5
-    psz = (50, 50) # cols * step, rows * step
-    img = t.sizing(step, paper_size=psz)
-    midpoint = (img.centroid.x, img.centroid.y)
+    psz        = (50, 50) 
+    img        = t.sizing(step, paper_size=psz)
+    midpoint   = (img.centroid.x, img.centroid.y)
 
-    lines = ig.gridLines(
-      cols=cols, rows=rows, step=step, midpoint=midpoint
-    )
+    ig    = Isogrid(cols=cols, rows=rows, step=step, midpoint=midpoint)
+    lines = ig.gridLines()
 
     ix0, iy0, ix1, iy1 = img.bounds
     gx0, gy0, gx1, gy1 = MultiLineString(lines).bounds
