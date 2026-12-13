@@ -1,6 +1,6 @@
 import unittest
 import pprint
-from shapely.geometry import LinearRing
+from shapely.geometry import LinearRing, MultiLineString
 from share import SvgModel, Tessellate
 from six import SixStar
 from share.isogrid import Isogrid
@@ -65,12 +65,42 @@ class Test(unittest.TestCase):
     img  = t.sizing(step, paper_size=psz)   # override A4 default
     p    = img.centroid
     svg  = SvgModel(None, hw=psz, stroke_width=.1)
-    lines = ig.isometricGrid2(
+    lines = ig.gridLines(
       cols=cols, rows=rows, step=step, midpoint=tuple([p.x, p.y])
     )
     svg.render(lines, stroke='#3495eb')
     svg.write(self.svgfile)
 
+  def test_e(self):
+    ''' tests to verify that grids made by Isogrid
+        fit in the cartesian space defined by viewbox
+        written by copilot
+    '''
+    t       = Tessellate()
+    ig      = Isogrid()
+    step    = 5
+    cols, rows = 5, 5
+    psz = (50, 50) # cols * step, rows * step
+    img = t.sizing(step, paper_size=psz)
+    midpoint = (img.centroid.x, img.centroid.y)
+
+    lines = ig.gridLines(
+      cols=cols, rows=rows, step=step, midpoint=midpoint
+    )
+
+    ix0, iy0, ix1, iy1 = img.bounds
+    gx0, gy0, gx1, gy1 = MultiLineString(lines).bounds
+    
+    self.assertAlmostEqual((gx0 + gx1) / 2, (ix0 + ix1) / 2)
+    self.assertAlmostEqual((gy0 + gy1) / 2, (iy0 + iy1) / 2)
+    self.assertGreaterEqual(gx0, ix0)
+    self.assertGreaterEqual(gy0, iy0)
+    self.assertLessEqual(gx1, ix1)
+    self.assertLessEqual(gy1, iy1)
+
+    svg  = SvgModel(None, hw=psz, stroke_width=.1)
+    svg.render(lines, stroke='#3495eb')
+    svg.write(self.svgfile)
 '''
 the
 end

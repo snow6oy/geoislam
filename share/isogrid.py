@@ -10,10 +10,7 @@ class Isogrid:
   COS30 = math.cos(math.radians(30))  # ~0.8660254
   SIN30 = math.sin(math.radians(30))  # 0.5
 
-  def toIso(self, x: float, y: float, z: float = 0.0) -> tuple[float, float]:
-    return ((x - y) * self.COS30, (x + y) * self.SIN30 + z)
-
-  def isometricGrid2(
+  def gridLines(
     self,
     cols: int = 8,
     rows: int = 8,
@@ -40,53 +37,56 @@ class Isogrid:
 
     return lines
 
-  # TODO remove this version once the cell methods align with centred ver
-  def isometricGrid(
-    self, cols: int=8, rows: int=8, step: float=1.0
-  )-> list[LineString]:
-    lines     = []
-    for i in range(cols + 1):
-      x  = i * step
-      lines.append(LineString([self.toIso(x, 0.0), self.toIso(x, rows * step)]))
-  
-    for j in range(rows + 1):
-      y  = j * step
-      lines.append(LineString([self.toIso(0.0, y), self.toIso(cols * step, y)]))
-
-    return lines
-
-  def oneCell(
-    self, cols: int = 0, rows: int = 0, step: float = 1.0
-  ) -> list[Polygon]:
-    ''' one Diamond cell at given position
-    '''
-    cell = []
-    i, j = cols, rows
-    one  = LinearRing([   # changed from Polygon for SvgModel
-            self.toIso(i * step, j * step),
-            self.toIso((i + 1) * step, j * step),
-            self.toIso((i + 1) * step, (j + 1) * step),
-            self.toIso(i * step, (j + 1) * step),
-        ])
-    cell.append(one)
-    return cell
-
   def allCells(
-    self, cols: int=8, rows: int=8, step: float=1.0
+    self, cols: int=8, rows: int=8, step: float=1.0,
+    midpoint: tuple[float, float] = (0.0, 0.0)
   ) -> list[Polygon]:
-    # Diamond cells useful for hit-testing, shading, or polygon operations
-    cells = [
-      LinearRing([   # changed from Polygon for SvgModel
-          self.toIso(i * step, j * step),
-          self.toIso((i + 1) * step, j * step),
-          self.toIso((i + 1) * step, (j + 1) * step),
-          self.toIso(i * step, (j + 1) * step),
+    # Diamond cells useful for testing
+    cells = [LinearRing([
+      self.project(i * step, j * step, cols, rows, step, midpoint),
+      self.project((i + 1) * step, j * step, cols, rows, step, midpoint),
+      self.project((i + 1) * step, (j + 1) * step, cols, rows, step, midpoint),
+      self.project(i * step, (j + 1) * step, cols, rows, step, midpoint),
       ])
       for i in range(cols)
       for j in range(rows)
     ]
 
     return cells
+
+  def oneCell(
+    self, 
+    col: int=0, 
+    row: int=0, 
+    cols: int=8,
+    rows: int=8,
+    step: float = 1.0,
+    midpoint: tuple[float, float] = (0.0, 0.0)
+  ) -> list[Polygon]:
+    ''' one Diamond cell at given position
+    '''
+    cell = []
+    cs, rs, c1, r1 = col * step, row * step, col + 1, row + 1
+    one  = LinearRing([
+      self.project(cs, rs, cols, rows, step, midpoint),
+      self.project(c1 * step, rs, cols, rows, step, midpoint),
+      self.project(c1 * step, r1 * step, cols, rows, step, midpoint),
+      self.project(cs, r1 * step, cols, rows, step, midpoint)
+    ])
+    cell.append(one)
+    return cell
+
+  ''' private methods
+  '''
+  def project(self, col, row, cols, rows, step, midpoint):
+    x = (col - cols / 2) * step 
+    y = (row - rows / 2) * step
+    iso_x, iso_y = self.toIso(x, y)
+    return iso_x + midpoint[0], iso_y + midpoint[1]
+
+  def toIso(self, x: float, y: float, z: float = 0.0) -> tuple[float, float]:
+    return ((x - y) * self.COS30, (x + y) * self.SIN30 + z)
+
 '''
 the
 end

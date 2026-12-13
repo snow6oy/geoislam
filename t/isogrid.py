@@ -29,7 +29,7 @@ class Test(unittest.TestCase):
     ''' isometric grid, centred in iso project with default inputs
     '''
     svg   = SvgModel(8, hw=(8, 8), stroke_width=.2)
-    lines = self.ig.isometricGrid()
+    lines = self.ig.gridLines()
     svg.render(lines)
     svg.write(self.svgfile)
 
@@ -38,19 +38,22 @@ class Test(unittest.TestCase):
     ''' one cell
     '''
     svg   = SvgModel(8, stroke_width=.2)
-    lines = self.ig.isometricGrid()
+    #lines = self.ig.isometricGrid()
+    lines = self.ig.gridLines(midpoint=(4, 4))
     svg.render(lines)
-    cell  = self.ig.oneCell(cols=6, rows=4)
+    cell  = self.ig.oneCell(cols=6, rows=4, midpoint=(4, 4))
     svg.render(cell, stroke='#f00')
+    cell  = self.ig.oneCell(cols=4, rows=6, midpoint=(4, 4))
+    svg.render(cell, stroke='#00f')
     svg.write(self.svgfile)
 
   def test_d(self):
     ''' all cells
     '''
     svg   = SvgModel(8, stroke_width=.2)
-    lines = self.ig.isometricGrid()
+    lines = self.ig.gridLines(midpoint=(4, 4))
     svg.render(lines)
-    cells = self.ig.allCells()
+    cells = self.ig.allCells(midpoint=(4, 4))
     svg.render(cells, stroke='#fc0')
     svg.write(self.svgfile)
 
@@ -62,7 +65,7 @@ class Test(unittest.TestCase):
     hwc = cols * step
     hwr = rows * step
     svg = SvgModel(hwc, hw=(hwc, hwr), stroke_width=.2)
-    lines = self.ig.isometricGrid2(
+    lines = self.ig.gridLines(
       cols=cols, rows=rows, step=step, midpoint=midpoint
     )
     svg.render(lines)
@@ -71,6 +74,17 @@ class Test(unittest.TestCase):
   def test_f(self): self.test_e(cols=12, midpoint=(6, 4))
   def test_g(self): self.test_e(cols=12, step=5.0)
   def test_h(self): self.test_e(midpoint=(4, 4))
+
+  def test_i(self):
+    points = [
+      self.ig.project(col=i, row=0, cols=8, rows=8, step=1.0, midpoint=(0, 0)) 
+      for i in range(8)
+    ]
+    [ self.assertAlmostEqual(points[j][1], y) 
+      for j, y in enumerate([
+        -4, -3.5, -3.0, -2.5, -2, -1.5, -1, -0.5
+      ])
+    ]
 
 '''
 the
