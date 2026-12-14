@@ -13,6 +13,10 @@ class Test(unittest.TestCase):
   def setUp(self):
     filename     = self.id().split('.')
     self.svgfile = f'{filename[1]}_{filename[3]}'
+    self.cases   = list() # to share between cartesian and iso grids
+    for entry in [(50, 50, 5), (297, 210, 12), (420, 594, 60), (297, 210, 36)]:
+      d = dict(zip(['cols', 'rows', 'step'], entry))
+      self.cases.append(d)
 
   def test_a(self):
     ''' testing sizing output
@@ -24,8 +28,9 @@ class Test(unittest.TestCase):
   def test_b(self):
     ''' visual test that makes a 4x3 grid
     '''
-    hw  = 60
-    svg = SvgModel(hw, hw=(297, 210))
+    case = self.cases[3]
+    hw   = case['step']
+    svg = SvgModel(hw, hw=(case['cols'], case['rows']))
     t       = Tessellate()
     svgdata = list()
     block   = list()
@@ -100,6 +105,25 @@ class Test(unittest.TestCase):
     svg  = SvgModel(None, hw=psz, stroke_width=.1)
     svg.render(lines, stroke='#3495eb')
     svg.write(self.svgfile)
+
+  ''' take a range of outputs from Tessellate.sizingIso()
+      and pass them as cols, rows for isogrid
+      visually check the cells fit inside the sizing recentangle
+  '''
+  def test_f(self):
+    t = Tessellate()
+    for casenum, case in enumerate(self.cases):
+      xmm, ymm, step  = case.values()
+      img, cols, rows = t.sizingIso(step, paper_size=(xmm, ymm))
+      svg             = SvgModel(None, hw=(xmm, ymm))
+      midpoint        = (xmm / 2, ymm / 2)
+      ig              = Isogrid(cols, rows, step, midpoint)
+      gl              = ig.gridLines()
+      svg.render(gl)
+      svg.render([img], stroke='#0cf')
+      svg.write(f'{self.svgfile}_{casenum}')
+      #print(f'{ig.cols=} {ig.rows=} {ig.step=}')
+
 '''
 the
 end

@@ -3,16 +3,19 @@
     Tessellate (pronounced TESS-uh-layt) means to cover a surface 
     with repeating shapes that fit together with no gaps or overlaps
 '''
+from math import cos, radians, sin
 from shapely.geometry import LinearRing, Point, LineString
 from shapely import transform
 
 class Tessellate:
 
-  def sizing(self, hw, paper_size=(297, 210)): 
+  def sizing(
+    self, hw: int, paper_size: tuple[int, int]=(297, 210)
+  ) -> LinearRing: 
     ''' default to A4
     '''
     x, y  = 0, 0
-    X, Y  = paper_size[0], paper_size[1]
+    X, Y  = paper_size
     paper = LinearRing(((x, y), (X, y), (X, Y), (x, Y)))
     ''' use n-1 to define the number of cells on xy axis
     '''
@@ -32,6 +35,39 @@ class Tessellate:
     img = LinearRing(((x1, y1), (X1, y1), (X1, Y1), (x1, Y1)))
     #print(list(img.coords))
     return img
+
+
+  def sizingIso(
+    self, step: int, paper_size: tuple[int, int]=(297, 210)
+  ) -> tuple[LinearRing, int, int]: 
+    ''' search for the parameters needed to make an isogrid
+    '''
+    paper_w, paper_h = paper_size
+    c30, s30 = cos(radians(30)), sin(radians(30))
+
+    candidates = []
+    for cols in range(4, 51):
+      for rows in range(4, 51):
+        width = c30 * (cols + rows) * step
+        height = s30 * (cols + rows) * step
+        if width <= paper_w and height <= paper_h:
+          candidates.append((cols, rows, width, height))
+
+    if not candidates:
+      raise ValueError("No grid with cols and rows between 4 and 50 fits")
+
+    cols, rows, width, height = max(
+      candidates,
+      key=lambda item: (item[0] * item[1], item[0])
+    )
+
+    x0 = (paper_w - width) / 2
+    y0 = (paper_h - height) / 2
+    img = LinearRing([
+      (x0, y0), (x0 + width, y0),
+      (x0 + width, y0 + height), (x0, y0 + height)
+    ])
+    return img, cols, rows
 
   def walk(self, hw, block, img):
     ''' block s a collection of shapely things

@@ -109,14 +109,14 @@ linear_ring = Line.border(linear_ring, factor=.80)
 
 ## TODO
 
-1. write unit tests and release share/tesselate v1 (cartesian only)
-2. refactor SVG to improve render for Groups and Styles
 3. develop isogrid.py into share/tesselate v2
 
 ### Size, crop and walk
 
 __Sizing__ takes the height, width of a block and the paper size as inputs.
-It calculates the margin, ensuring that the image is centred and reduces the need for cropping. As sizing works on the bounding box, irregular polygons will still need to be cropped.
+It calculates the margin, ensuring that the image is centred. It reduces the need for cropping as the image size is a multiple of the block size. 
+
+As sizing works on the bounding box of block. Sub-elements may still need to be cropped.
 
 __Cropping__ compares the shape boundary and image edge, once tesselated. It uses shapely intersection to remove any area that overhangs the edge.
 Shapes are cropped to avoid overhanging the intermediate edges.  
