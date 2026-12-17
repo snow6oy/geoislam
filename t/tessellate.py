@@ -13,35 +13,45 @@ class Test(unittest.TestCase):
   def setUp(self):
     filename     = self.id().split('.')
     self.svgfile = f'{filename[1]}_{filename[3]}'
-    self.cases   = list() # to share between cartesian and iso grids
-    for entry in [(50, 50, 5), (297, 210, 12), (420, 594, 60), (297, 210, 36)]:
-      d = dict(zip(['xmm', 'ymm', 'step'], entry))
-      self.cases.append(d)
+    self.cases   = [
+      ((50, 50), 5), ((297, 210), 12), ((420, 594), 60), ((297, 210), 36)
+    ]
 
   # TODO expand to cover test cases
-  def test_a(self):
+  def test_b(self, case=0):
     ''' testing sizing output
     '''
+    expected = {
+      't.tessellate.Test.test_b': (4, 2),
+      't.tessellate.Test.test_c': (4, 3),
+      't.tessellate.Test.test_d': (28, 15),
+      't.tessellate.Test.test_e': (22, 15)
+    }
+    paper_size, step = self.cases[case]
     t       = Tessellate()
-    img     = t.sizing(12)   # using A4 default
-    self.assertEqual((4, 3), list(img.coords)[0])
+    img     = t.sizing(step)   # 12 using A4 default
+    #print(self.id(), list(img.coords[0]))
+    self.assertEqual(expected[self.id()], list(img.coords)[0])
 
-  def test_b(self):
+  def test_c(self): self.test_b(case=1)
+  def test_d(self): self.test_b(case=2)
+  def test_e(self): self.test_b(case=3)
+
+  def test_a(self):
     ''' visual test that makes a 4x3 grid
     '''
-    case = self.cases[3]
-    hw   = case['step']
-    svg = SvgModel(hw, hw=(case['xmm'], case['ymm']))
-    t       = Tessellate()
+    paper_size, step = self.cases[3]
+    svg = SvgModel(None, hw=paper_size)
+    t   = Tessellate()
     svgdata = list()
-    img     = t.sizing(hw)
-    x, y, X, Y = 0, 0, hw, hw
+    img     = t.sizing(step)
+    x, y, X, Y = 0, 0, step, step
     w = X - x
     h = Y - y
     block = [
       LinearRing(((x, y), (x, w), (w, h), (h, y)))
     ]
-    cells = t.walk(hw, block, img)
+    cells = t.walk(step, block, img)
     #self.pp.pprint(cells)
     svgdata.extend(cells)
     svg.render(svgdata)
