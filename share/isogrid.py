@@ -1,6 +1,7 @@
 import math
+from math import cos, radians, sin # for sizing
 from shapely.geometry import LineString, MultiLineString, Polygon, LinearRing
-from share import SvgModel
+from shapely import transform
 
 class Isogrid:
   ''' an isometric grid is made of equilateral triangle
@@ -36,7 +37,62 @@ class Isogrid:
     ]
     return lines
 
-  def allCells(self) -> list[LinearRing]:
+  def walk(self, block):
+    ''' block s a collection of shapely things
+    '''
+    cells = list()
+
+    source_anchor = self.project(0, 0) # should be block.coords[0]
+    #print(f'{self.cols=} {self.rows=} {self.step=} {self.midpoint=}')
+    for x in range(self.cols):
+      for y in range(self.rows):
+        if (x + y) % 3 != 0: continue
+        #print(x, y, end=' ', flush=True)
+        target_anchor = self.project(x, y)
+        offset = (
+          target_anchor[0] - source_anchor[0],
+          target_anchor[1] - source_anchor[1],
+        )
+        clone = transform(block, lambda xy: xy + offset)
+        cells.append(clone)
+      #print()
+    return cells
+
+  def sizing(
+    self, step: int, paper_size: tuple[int, int]=(297, 210)
+  ) -> tuple[LinearRing, int, int]: 
+    ''' search for the parameters needed to make an isogrid
+    '''
+    paper_w, paper_h = paper_size
+    c30, s30 = cos(radians(30)), sin(radians(30))
+
+    candidates = []
+    for cols in range(4, 51):
+      for rows in range(4, 51):
+        width = c30 * (cols + rows) * step
+        height = s30 * (cols + rows) * step
+        if width <= paper_w and height <= paper_h:
+          candidates.append((cols, rows, width, height))
+
+    if not candidates:
+      raise ValueError("No grid with cols and rows between 4 and 50 fits")
+
+    cols, rows, width, height = max(
+      candidates,
+      key=lambda item: (item[0] * item[1], item[0])
+    )
+
+    x0 = (paper_w - width) / 2
+    y0 = (paper_h - height) / 2
+    img = LinearRing([
+      (x0, y0), (x0 + width, y0),
+      (x0 + width, y0 + height), (x0, y0 + height)
+    ])
+    return img, cols, rows
+
+  ''' useful for testing
+  '''
+  def diamonds(self) -> list[LinearRing]:
     #c, r, s, mp = self.cols, self.rows, self.step, self.midpoint
     # Diamond cells useful for testing
     cells = [
@@ -51,18 +107,32 @@ class Isogrid:
     ]
     return cells
 
-  def oneCell(self, col: int=0, row: int=0) -> list[LinearRing]:
-    ''' one Diamond cell at given position
+  def hexagon(self, col: int=0, row: int=0) -> LinearRing:
+    ''' one hexagon at given position
     '''
-    cell = []
-    one  = LinearRing([
+    #print(col, row, self.cols, self.rows, self.step, self.project(col, row))
+    hxgn = LinearRing([
       self.project(col, row,       ),
       self.project(col + 1, row,   ),
-      self.project(col + 1, row + 1),
-      self.project(col, row + 1,   )
+      self.project(col + 2, row + 1),
+      self.project(col + 2, row + 2),
+      self.project(col + 1, row + 2),
+      self.project(col, row + 1)
     ])
-    cell.append(one)
-    return cell
+    return hxgn
+
+  def hexagonAll(self):
+    ''' walk the grids with hexagons made here
+    '''
+    cells = list()
+    #print(f'{self.cols=} {self.rows=} {self.step=} {self.midpoint}')
+    for x in range(self.cols):
+      for y in range(self.rows):
+        if (x + y) % 3: continue
+        #print(x, y, end=' ', flush=True)
+        cells.append(self.hexagon(col=x, row=y))
+      #print()
+    return cells
 
   ''' private methods
   '''
