@@ -44,22 +44,24 @@ class Isogrid:
 
     source_anchor = self.project(0, 0) # should be block.coords[0]
     #print(f'{self.cols=} {self.rows=} {self.step=} {self.midpoint=}')
-    for x in range(self.cols):
-      for y in range(self.rows):
-        if (x + y) % 3 != 0: continue
-        #print(x, y, end=' ', flush=True)
-        target_anchor = self.project(x, y)
-        offset = (
-          target_anchor[0] - source_anchor[0],
-          target_anchor[1] - source_anchor[1],
-        )
-        clone = transform(block, lambda xy: xy + offset)
-        cells.append(clone)
+    for geom in block: 
+      for x in range(self.cols):
+        for y in range(self.rows):
+          if (x + y) % 3 != 0: continue
+          #print(x, y, end=' ', flush=True)
+          target_anchor = self.project(x, y)
+          offset = (
+            target_anchor[0] - source_anchor[0],
+            target_anchor[1] - source_anchor[1],
+          )
+          clone = transform(geom, lambda xy: xy + offset)
+          cells.append(clone)
       #print()
     return cells
 
+  @staticmethod
   def sizing(
-    self, step: int, paper_size: tuple[int, int]=(297, 210)
+    step: int, paper_size: tuple[int, int]=(297, 210)
   ) -> tuple[LinearRing, int, int]: 
     ''' search for the parameters needed to make an isogrid
     '''

@@ -31,13 +31,13 @@ class Test(unittest.TestCase):
     ''' isometric grid, centred in iso projection with default inputs
     '''
     ig    = Isogrid()
-    svg   = SvgModel(8, hw=(8, 8), stroke_width=.2)
+    svg   = SvgModel(None, hw=(8, 8), stroke_width=.2)
     lines = ig.gridLines()
     svg.render(lines)
     svg.write(self.svgfile)
 
   def test_c(self):
-    ''' one cell
+    ''' one hexagon
     '''
     ig    = Isogrid(midpoint=(4, 4))
     svg   = SvgModel(8, stroke_width=.2)
@@ -72,7 +72,7 @@ class Test(unittest.TestCase):
       't.isogrid.Test.test_h': [19, 19, (150.0, 150.0)]
     }
     ig = Isogrid()
-    img, cols, rows = ig.sizing(step, paper_size)
+    img, cols, rows = Isogrid.sizing(step, paper_size)
     midpoint        = (img.centroid.x, img.centroid.y)
 
     e = expected[self.id()]
@@ -128,22 +128,20 @@ class Test(unittest.TestCase):
   def test_k(self,  case=0):
     ''' walk the cases
     '''
-    ig = Isogrid()
     paper_size, step = self.cases[case]
     ''' get sizing output then generate an isogrid
     '''
-    img, cols, rows = ig.sizing(step, paper_size)
-    midpoint        = (img.centroid.x, img.centroid.y)
+    img, cols, rows = Isogrid.sizing(step, paper_size)
     #print(img.geom_type, cols, rows, step, p)
     # avoid circular dependency of Isogrid.sizing
-    ig    = Isogrid(cols, rows, step, midpoint=midpoint)
+    ig    = Isogrid(cols, rows, step, midpoint=(img.centroid.x, img.centroid.y))
     svg   = SvgModel(None, hw=paper_size, stroke_width=.5)
     svg.render([img])
     gl    = ig.gridLines()
     svg.render(gl, stroke='#0cf')
     hexagon = ig.hexagon()
     #self.pp.pprint(list(hexagon.coords))
-    cells = ig.walk(hexagon)
+    cells = ig.walk([hexagon])
     svg.render(cells, stroke='#f00')
     svg.write(self.svgfile)
 
