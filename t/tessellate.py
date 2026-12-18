@@ -14,7 +14,8 @@ class Test(unittest.TestCase):
     filename     = self.id().split('.')
     self.svgfile = f'{filename[1]}_{filename[3]}'
     self.cases   = [
-      ((50, 50), 5), ((297, 210), 12), ((420, 594), 60), ((297, 210), 36)
+      ((50, 50), 5), ((297, 210), 12), ((420, 594), 60), ((297, 210), 36),
+      ((130, 145), 50)
     ]
 
   # TODO expand to cover test cases
@@ -37,14 +38,15 @@ class Test(unittest.TestCase):
   def test_d(self): self.test_b(case=2)
   def test_e(self): self.test_b(case=3)
 
-  def test_a(self):
+  def test_a(self, case=3):
     ''' visual test that makes a 4x3 grid
     '''
-    paper_size, step = self.cases[3]
+    paper_size, step = self.cases[case]
     svg = SvgModel(None, hw=paper_size)
     t   = Tessellate()
     svgdata = list()
-    img     = t.sizing(step)
+    img     = t.sizing(hw=step, paper_size=paper_size)
+    print(img)
     x, y, X, Y = 0, 0, step, step
     w = X - x
     h = Y - y
@@ -56,6 +58,8 @@ class Test(unittest.TestCase):
     svgdata.extend(cells)
     svg.render(svgdata)
     svg.write(self.svgfile)
+
+  def test_f(self): self.test_a(case=4)
 
 '''
 the
