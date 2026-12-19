@@ -1,9 +1,9 @@
 import unittest
 import pprint
 from shapely.geometry import LinearRing, MultiLineString
-from share import SvgModel, Tessellate
+from share import SvgModel, Tessellate, Args, Isogrid
 from six import SixStar
-from share.isogrid import Isogrid
+from eight import EightStar
 
 class Test(unittest.TestCase):
 
@@ -60,6 +60,55 @@ class Test(unittest.TestCase):
     svg.write(self.svgfile)
 
   def test_f(self): self.test_a(case=4)
+
+  def test_g(self, render=None, shape=None, facing=None, numax=None):
+    ''' walking eight star
+    '''
+    papsz, hw = self.cases[3]
+    swd       = .5
+    args      = [None, None, hw, swd]
+    args.extend([a for a in [render, shape, facing, numax] if a is not None])
+    #print(args)
+    t        = Tessellate()
+    star8    = EightStar(hw)
+    svg      = SvgModel(None, hw=papsz, stroke_width=swd)
+    eight    = Args(args) # apply defaults for missing args
+    spn      = star8.draw(eight)
+    img      = t.sizing(hw, paper_size=papsz)
+    cells    = t.walk(hw, spn, img)
+    svg.render(cells)
+    svg.write(self.svgfile)
+
+  def test_h(self): self.test_g(render='stroke')
+  def test_i(self): self.test_g(render='fill', shape='octagon')
+  def test_j(self): self.test_g(render='stroke', shape='octagon', facing='E')
+
+  def test_k(self, render=None, shape=None, facing=None, io=None):
+    ''' walking six star
+    '''
+    papsz, hw = self.cases[3]
+    swd       = .5
+    args      = [None, None, hw, swd]
+    args.extend([a for a in [render, shape, facing, io] if a is not None])
+    star6    = SixStar(hw * 2)
+    svg      = SvgModel(None, hw=papsz, stroke_width=swd)
+    six      = Args(args) # apply defaults for missing args
+    print(args)
+    block    = star6.draw(six)
+    img, cols, rows = Isogrid.sizing(hw) # A4 default
+    ig = Isogrid(cols, rows, hw, midpoint=(img.centroid.x, img.centroid.y))
+    #print(cols, rows, hw, (img.centroid.x, img.centroid.y))
+    gl = ig.gridLines()
+    svg.render(gl, stroke='#0cf')
+    cells    = ig.walk(block)
+    svg.render(cells)
+    svg.write(self.svgfile)
+
+  def test_l(self): self.test_k(render='stroke')
+  def test_m(self): self.test_k(render='fill', shape='hexagon')
+  def test_n(self): self.test_k(
+    render='stroke', shape='hexagon', facing='N', io='outer'
+  )
 
 '''
 the

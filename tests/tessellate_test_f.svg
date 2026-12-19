@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 145" width="130mm" height="145mm" style="border: 0mm solid #000000;">
+  <!-- cell length: None-->
+  <g id="1" style="fill:none;stroke:#000;stroke-width:1">
+    <polyline id="2" points="15.0,22.0 15.0,72.0 65.0,72.0 65.0,22.0 15.0,22.0" />
+    <polyline id="3" points="65.0,22.0 65.0,72.0 115.0,72.0 115.0,22.0 65.0,22.0" />
+    <polyline id="4" points="15.0,72.0 15.0,122.0 65.0,122.0 65.0,72.0 15.0,72.0" />
+    <polyline id="5" points="65.0,72.0 65.0,122.0 115.0,122.0 115.0,72.0 65.0,72.0" />
+  </g>
+</svg>

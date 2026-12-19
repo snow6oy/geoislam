@@ -1,4 +1,4 @@
-hw  := 30
+hw  := 36
 swd := .8
 all: six eight
 

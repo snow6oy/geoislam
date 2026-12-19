@@ -42,9 +42,13 @@ class Isogrid:
     '''
     cells = list()
 
-    source_anchor = self.project(0, 0) # should be block.coords[0]
+    #source_anchor = self.project(0, 0)
     #print(f'{self.cols=} {self.rows=} {self.step=} {self.midpoint=}')
     for geom in block: 
+      src_x, src_y = list(geom.coords)[0]
+      #print(geom.centroid)
+      source_anchor = (src_x, src_y) # block.coords[0]
+      #source_anchor = (geom.centroid.x, geom.centroid.y) # block.coords[0]
       for x in range(self.cols):
         for y in range(self.rows):
           if (x + y) % 3 != 0: continue
@@ -56,7 +60,7 @@ class Isogrid:
           )
           clone = transform(geom, lambda xy: xy + offset)
           cells.append(clone)
-      #print()
+        #print()
     return cells
 
   @staticmethod
