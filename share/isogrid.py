@@ -37,30 +37,24 @@ class Isogrid:
     ]
     return lines
 
-  def walk(self, block):
-    ''' block s a collection of shapely things
+  def walk(self, block, source_anchor: tuple[float, float]=(0, 0)):
+    ''' block is a collection of shapely things
+        walk the block around an isometric grid
     '''
     cells = list()
-
-    #source_anchor = self.project(0, 0)
+    source_x, source_y = source_anchor
     #print(f'{self.cols=} {self.rows=} {self.step=} {self.midpoint=}')
-    for geom in block: 
-      src_x, src_y = list(geom.coords)[0]
-      #print(geom.centroid)
-      source_anchor = (src_x, src_y) # block.coords[0]
-      #source_anchor = (geom.centroid.x, geom.centroid.y) # block.coords[0]
-      for x in range(self.cols):
-        for y in range(self.rows):
-          if (x + y) % 3 != 0: continue
-          #print(x, y, end=' ', flush=True)
-          target_anchor = self.project(x, y)
-          offset = (
-            target_anchor[0] - source_anchor[0],
-            target_anchor[1] - source_anchor[1],
+    for x in range(self.cols):
+      for y in range(self.rows):
+        if (x + y) % 3 != 0: continue
+        #print(x, y, end=' ', flush=True)
+        target_x, target_y = self.project(x, y)
+        offset = (
+            target_x - source_x, target_y - source_y,
           )
-          clone = transform(geom, lambda xy: xy + offset)
-          cells.append(clone)
-        #print()
+        for geom in block: 
+          cells.append(transform(geom, lambda xy: xy + offset))
+      #print()
     return cells
 
   @staticmethod

@@ -46,7 +46,6 @@ class Test(unittest.TestCase):
     t   = Tessellate()
     svgdata = list()
     img     = t.sizing(hw=step, paper_size=paper_size)
-    print(img)
     x, y, X, Y = 0, 0, step, step
     w = X - x
     h = Y - y
@@ -90,17 +89,29 @@ class Test(unittest.TestCase):
     swd       = .5
     args      = [None, None, hw, swd]
     args.extend([a for a in [render, shape, facing, io] if a is not None])
+    '''
+    2 * step is needed because the isogrid hexagon spans two lattice intervals. 
+    the double conversion is needed wherever the star 
+    is intended to be placed on the grid
+   
+    star = SixStar(hw=2 * step)
+    '''
     star6    = SixStar(hw * 2)
     svg      = SvgModel(None, hw=papsz, stroke_width=swd)
     six      = Args(args) # apply defaults for missing args
-    print(args)
     block    = star6.draw(six)
+
+    hxargs   = Args([None, None, hw, swd, 'stroke', 'hexagon', 'N', 'outer'])
+    hexagon  = star6.draw(hxargs)
+    #svg.render(hexagon, stroke='#f00')
+    source_anchor = tuple(hexagon[0].coords[0])
+
     img, cols, rows = Isogrid.sizing(hw) # A4 default
     ig = Isogrid(cols, rows, hw, midpoint=(img.centroid.x, img.centroid.y))
     #print(cols, rows, hw, (img.centroid.x, img.centroid.y))
     gl = ig.gridLines()
     svg.render(gl, stroke='#0cf')
-    cells    = ig.walk(block)
+    cells = ig.walk(block, source_anchor)
     svg.render(cells)
     svg.write(self.svgfile)
 
